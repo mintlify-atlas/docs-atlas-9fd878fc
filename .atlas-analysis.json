@@ -1,0 +1,139 @@
+{
+  "projectType": "saas",
+  "projectName": "Dzaleka Online Services",
+  "projectDescription": "A comprehensive community platform for Dzaleka Refugee Camp providing services, events, jobs, marketplace, cultural heritage, and community resources.",
+  "theme": "almond",
+  "primaryColor": "#d93783",
+  "lightColor": "#8c9494",
+  "darkColor": "#040404",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Platform",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": ["introduction", "quickstart", "platform-overview"]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/services",
+              "features/events",
+              "features/jobs",
+              "features/marketplace",
+              "features/e-learning",
+              "features/community-voices"
+            ]
+          },
+          {
+            "group": "Cultural Heritage",
+            "pages": [
+              "heritage/photo-gallery",
+              "heritage/artists",
+              "heritage/dancers",
+              "heritage/poets",
+              "heritage/stories"
+            ]
+          },
+          {
+            "group": "Content Management",
+            "pages": [
+              "content/collections",
+              "content/schemas",
+              "content/guidelines"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": ["api/overview", "api/authentication", "api/rate-limits"]
+          },
+          {
+            "group": "Endpoints",
+            "pages": [
+              "api/services",
+              "api/events",
+              "api/jobs",
+              "api/news",
+              "api/resources",
+              "api/search",
+              "api/photos",
+              "api/marketplace"
+            ]
+          },
+          {
+            "group": "Data Models",
+            "pages": [
+              "api/models/service",
+              "api/models/event",
+              "api/models/job",
+              "api/models/resource"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Deployment",
+        "groups": [
+          {
+            "group": "Setup",
+            "pages": ["deployment/getting-started", "deployment/environment-variables", "deployment/configuration"]
+          },
+          {
+            "group": "Hosting",
+            "pages": ["deployment/netlify", "deployment/custom-domain"]
+          }
+        ]
+      },
+      {
+        "tab": "Community",
+        "groups": [
+          {
+            "group": "Contributing",
+            "pages": ["community/contributing", "community/code-of-conduct"]
+          },
+          {
+            "group": "Resources",
+            "pages": ["community/support", "community/roadmap", "community/changelog"]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Service Directory - Healthcare, education, legal aid, and community services",
+    "Events & Calendar - Community events with registration and panelist profiles",
+    "Job Board - Employment opportunities with skills matching",
+    "Marketplace - Product and service listings with vendor profiles",
+    "E-Learning Platform - Community-authored courses across multiple categories",
+    "Cultural Heritage - Photo galleries, artist profiles, dancer/poet bios",
+    "Community Voices - User-submitted stories and inspirational narratives",
+    "Search & Discovery - Full-text search across all content collections",
+    "REST API - Public endpoints for services, events, jobs, and resources",
+    "Analytics Dashboard - Platform usage and visitor analytics",
+    "Help Desk - Community support and assistance requests",
+    "Chrome Extension - Quick access to platform features"
+  ],
+  "publicApiSurface": [
+    "GET /api/services - Retrieve all services or filtered by category",
+    "GET /api/events - Get upcoming and past events",
+    "GET /api/jobs - List job postings with filters",
+    "GET /api/news - Fetch news and announcements",
+    "GET /api/resources - Access educational and community resources",
+    "GET /api/search - Full-text search across all collections",
+    "GET /api/photos - Browse photo gallery",
+    "GET /api/marketplace - View marketplace listings",
+    "GET /api/profiles - Access community member profiles",
+    "GET /api/talents - Browse talent directory",
+    "GET /api/analytics - Platform analytics data",
+    "GET /api/weather - Local weather information",
+    "GET /api/population - Camp population statistics",
+    "POST /api/submit-voice - Submit community voice entry",
+    "GET /api/rss - RSS feed for updates"
+  ]
+}
