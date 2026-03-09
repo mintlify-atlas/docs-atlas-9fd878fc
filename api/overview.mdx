@@ -1,0 +1,294 @@
+---
+title: 'API Overview'
+description: 'Complete guide to the Dzaleka Online Services API'
+icon: 'code'
+---
+
+## Introduction
+
+The Dzaleka Online Services API provides programmatic access to community data including services, events, news, jobs, resources, and more. The API is built on Astro and uses a RESTful architecture with JSON responses.
+
+<Info>
+  The API is currently **public and free to use** with rate limiting to ensure fair usage.
+</Info>
+
+## Base URL
+
+All API requests should be made to:
+
+```
+https://dzaleka.com/api
+```
+
+## Available Endpoints
+
+The API provides access to the following collections:
+
+<CardGroup cols={2}>
+  <Card title="Services" icon="briefcase" href="/api/services">
+    Community services and organizations
+  </Card>
+  <Card title="Events" icon="calendar" href="/api/events">
+    Upcoming and past community events
+  </Card>
+  <Card title="News" icon="newspaper" href="/api/news">
+    Latest news and announcements
+  </Card>
+  <Card title="Jobs" icon="user-tie" href="/api/jobs">
+    Job opportunities and listings
+  </Card>
+  <Card title="Resources" icon="book" href="/api/resources">
+    Educational and community resources
+  </Card>
+  <Card title="Photos" icon="image" href="/api/photos">
+    Community photo gallery
+  </Card>
+  <Card title="Profiles" icon="user" href="/api/profiles">
+    Community member profiles
+  </Card>
+  <Card title="Talents" icon="star" href="/api/talents">
+    Showcase of community talents
+  </Card>
+  <Card title="Weather" icon="cloud" href="/api/weather">
+    Local weather forecast for Dowa district
+  </Card>
+  <Card title="Search" icon="magnifying-glass" href="/api/search">
+    Search across all collections
+  </Card>
+</CardGroup>
+
+## API Architecture
+
+### Collection Endpoints
+
+Most endpoints follow a standardized pattern using shared utility functions from `src/utils/api-utils.ts:118-159`:
+
+- **GET** requests fetch all items in a collection
+- **POST** requests fetch items with optional filters and metadata
+- **OPTIONS** requests handle CORS preflight
+
+### Standard Response Format
+
+All successful API responses follow this structure:
+
+```json
+{
+  "status": "success",
+  "count": 25,
+  "data": {
+    "services": [
+      {
+        "id": "example-service",
+        "collection": "services",
+        "title": "Example Service",
+        "description": "Service description",
+        "category": "Healthcare",
+        "...": "..."
+      }
+    ]
+  }
+}
+```
+
+<Note>
+  The exact fields in each data object depend on the collection type. All items include `id` and `collection` fields.
+</Note>
+
+## Making Requests
+
+### GET Request Example
+
+Fetch all services:
+
+```bash
+curl https://dzaleka.com/api/services
+```
+
+Response:
+
+```json
+{
+  "status": "success",
+  "count": 15,
+  "data": {
+    "services": [
+      {
+        "id": "healthcare-center",
+        "collection": "services",
+        "title": "Dzaleka Health Center",
+        "description": "Primary healthcare services",
+        "category": "Healthcare"
+      }
+    ]
+  }
+}
+```
+
+### POST Request Example
+
+Fetch services with metadata:
+
+```bash
+curl -X POST https://dzaleka.com/api/services \
+  -H "Content-Type: application/json" \
+  -d '{
+    "options": {
+      "includeMetadata": true,
+      "includeStats": true
+    }
+  }'
+```
+
+Response:
+
+```json
+{
+  "status": "success",
+  "count": 15,
+  "data": {
+    "services": [...]
+  },
+  "metadata": {
+    "exportDate": "2026-03-09T10:30:00.000Z",
+    "collection": "services"
+  },
+  "stats": {
+    "totalItems": 15,
+    "collection": "services"
+  }
+}
+```
+
+### Search Request Example
+
+Search across multiple collections:
+
+```bash
+curl "https://dzaleka.com/api/search?q=education&collections=services,resources&limit=5"
+```
+
+Response:
+
+```json
+{
+  "status": "success",
+  "query": "education",
+  "totalResults": 8,
+  "results": {
+    "services": [
+      {
+        "slug": "education-center",
+        "title": "Community Education Center",
+        "description": "Adult education programs",
+        "collection": "services",
+        "url": "/services/education-center"
+      }
+    ],
+    "resources": [...]
+  },
+  "cached": false
+}
+```
+
+<Tip>
+  Search results are cached for 5 minutes to improve performance. Check the `cached` field and `X-Cache` header.
+</Tip>
+
+## Error Handling
+
+The API uses standard HTTP status codes and returns errors in a consistent format:
+
+### Error Response Format
+
+```json
+{
+  "status": "error",
+  "message": "Descriptive error message",
+  "error": "Technical error details"
+}
+```
+
+### Common HTTP Status Codes
+
+<ResponseField name="200" type="Success">
+  Request completed successfully
+</ResponseField>
+
+<ResponseField name="400" type="Bad Request">
+  Invalid request parameters (e.g., search query too short)
+</ResponseField>
+
+<ResponseField name="429" type="Rate Limit Exceeded">
+  Too many requests. See [Rate Limits](/api/rate-limits) for details
+</ResponseField>
+
+<ResponseField name="500" type="Internal Server Error">
+  Server error while processing the request
+</ResponseField>
+
+### Error Handling Example
+
+```bash
+curl "https://dzaleka.com/api/search?q=a"
+```
+
+Response (400 Bad Request):
+
+```json
+{
+  "status": "error",
+  "message": "Search query must be at least 2 characters long"
+}
+```
+
+## Response Headers
+
+All API responses include standard headers for CORS and caching:
+
+```http
+Content-Type: application/json
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: GET, POST, OPTIONS
+Access-Control-Allow-Headers: Content-Type
+```
+
+Some endpoints include additional headers:
+
+- `X-Cache`: `HIT` or `MISS` (for cached responses)
+- `Cache-Control`: Caching directives for client-side caching
+- `X-RateLimit-*`: Rate limit information (see [Rate Limits](/api/rate-limits))
+
+## Best Practices
+
+<AccordionGroup>
+  <Accordion title="Respect Rate Limits">
+    Stay within the 60 requests per minute limit. Implement exponential backoff when receiving 429 responses.
+  </Accordion>
+
+  <Accordion title="Cache Responses">
+    Many endpoints include `Cache-Control` headers. Implement client-side caching to reduce API calls.
+  </Accordion>
+
+  <Accordion title="Handle Errors Gracefully">
+    Always check the `status` field in responses and handle errors appropriately.
+  </Accordion>
+
+  <Accordion title="Use POST for Complex Queries">
+    When you need metadata or statistics, use POST requests with the `options` parameter.
+  </Accordion>
+
+  <Accordion title="Specify Search Collections">
+    When using the search endpoint, specify only the collections you need to improve performance.
+  </Accordion>
+</AccordionGroup>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Authentication" icon="lock" href="/api/authentication">
+    Learn about CORS and required headers
+  </Card>
+  <Card title="Rate Limits" icon="gauge" href="/api/rate-limits">
+    Understand rate limiting and how to handle it
+  </Card>
+</CardGroup>

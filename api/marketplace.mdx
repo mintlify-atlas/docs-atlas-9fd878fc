@@ -1,0 +1,306 @@
+---
+title: 'Marketplace API'
+description: 'Browse products and services available in the Dzaleka marketplace'
+---
+
+## GET /api/marketplace
+
+Retrieve a list of all marketplace items including products and services for sale.
+
+<Note>
+The marketplace API endpoint follows the same pattern as other collection endpoints but may not be currently implemented in production. This documentation reflects the expected structure based on the marketplace content collection.
+</Note>
+
+### Query Parameters
+
+This endpoint does not require any query parameters.
+
+### Response Format
+
+<ResponseField name="status" type="string" required>
+  Status of the API response ("success" or "error")
+</ResponseField>
+
+<ResponseField name="count" type="number" required>
+  Total number of marketplace items returned
+</ResponseField>
+
+<ResponseField name="data" type="object" required>
+  Container for the marketplace data
+  
+  <ResponseField name="marketplace" type="array" required>
+    Array of marketplace item objects
+    
+    <ResponseField name="id" type="string">
+      Unique identifier for the item
+    </ResponseField>
+    
+    <ResponseField name="collection" type="string">
+      Collection name ("marketplace")
+    </ResponseField>
+    
+    <ResponseField name="title" type="string">
+      Item title
+    </ResponseField>
+    
+    <ResponseField name="description" type="string">
+      Item description
+    </ResponseField>
+    
+    <ResponseField name="type" type="string">
+      Item type (e.g., "product", "service")
+    </ResponseField>
+    
+    <ResponseField name="category" type="string">
+      Item category (e.g., "arts-crafts", "food", "technology")
+    </ResponseField>
+    
+    <ResponseField name="price" type="string">
+      Price or price range (e.g., "USD 10 - 39")
+    </ResponseField>
+    
+    <ResponseField name="currency" type="string">
+      Currency code (e.g., "USD", "MWK")
+    </ResponseField>
+    
+    <ResponseField name="priceType" type="string">
+      Price type (e.g., "fixed", "negotiable", "range")
+    </ResponseField>
+    
+    <ResponseField name="images" type="array">
+      Array of image URLs
+    </ResponseField>
+    
+    <ResponseField name="vendor" type="object">
+      Vendor information
+      
+      <ResponseField name="name" type="string">
+        Vendor name
+      </ResponseField>
+      
+      <ResponseField name="phone" type="string">
+        Contact phone
+      </ResponseField>
+      
+      <ResponseField name="whatsapp" type="string">
+        WhatsApp number
+      </ResponseField>
+      
+      <ResponseField name="email" type="string">
+        Contact email
+      </ResponseField>
+      
+      <ResponseField name="location" type="string">
+        Vendor location
+      </ResponseField>
+    </ResponseField>
+    
+    <ResponseField name="status" type="string">
+      Item status ("active", "sold", "inactive")
+    </ResponseField>
+    
+    <ResponseField name="featured" type="boolean">
+      Whether the item is featured
+    </ResponseField>
+    
+    <ResponseField name="datePosted" type="string">
+      Date posted (YYYY-MM-DD)
+    </ResponseField>
+    
+    <ResponseField name="tags" type="array">
+      Array of tag strings
+    </ResponseField>
+    
+    <ResponseField name="externalLink" type="string">
+      External link for purchasing or more info
+    </ResponseField>
+  </ResponseField>
+</ResponseField>
+
+### Error Responses
+
+<ResponseField name="status" type="string">
+  "error"
+</ResponseField>
+
+<ResponseField name="message" type="string">
+  Error message description
+</ResponseField>
+
+<ResponseField name="error" type="string">
+  Detailed error information
+</ResponseField>
+
+**Status Codes:**
+- `200` - Success
+- `429` - Rate limit exceeded (60 requests per minute)
+- `500` - Internal server error
+
+### Rate Limiting
+
+All API endpoints are rate-limited to 60 requests per minute per IP address. Rate limit headers are included in responses:
+
+- `X-RateLimit-Limit`: Maximum requests per window
+- `X-RateLimit-Remaining`: Remaining requests in current window
+- `X-RateLimit-Reset`: Timestamp when the rate limit resets
+- `Retry-After`: Seconds to wait before retrying (only on 429 responses)
+
+### Example Request
+
+```bash
+curl -X GET "https://services.dzaleka.com/api/marketplace" \
+  -H "Content-Type: application/json"
+```
+
+### Example Response
+
+```json
+{
+  "status": "success",
+  "count": 1,
+  "data": {
+    "marketplace": [
+      {
+        "id": "kibebe-baby-products",
+        "collection": "marketplace",
+        "title": "Kibebe Handmade Baby Products",
+        "description": "Fair Trade certified handmade baby items crafted in Malawi. Includes onesies, bibs, rattles, squeaky toys, and sensory play mats. Eco-friendly and sustainable.",
+        "type": "product",
+        "category": "arts-crafts",
+        "price": "USD 10 - 39",
+        "currency": "USD",
+        "priceType": "fixed",
+        "images": [
+          "https://kibebe.com/cdn/shop/products/2_6b9e5307-36d2-4392-b833-406e989a7075.png?v=1638973054&width=533",
+          "https://kibebe.com/cdn/shop/files/2023usabib_2.png?v=1699962509&width=533",
+          "https://kibebe.com/cdn/shop/files/toyskibebe.com2023edit_2.png?v=1699961312&width=533"
+        ],
+        "vendor": {
+          "name": "Kibebe",
+          "phone": "",
+          "whatsapp": "",
+          "email": "info@kibebe.com",
+          "location": "Dzaleka Refugee Camp, Malawi"
+        },
+        "status": "active",
+        "featured": true,
+        "datePosted": "2024-11-20",
+        "tags": [
+          "baby",
+          "handmade",
+          "fair-trade",
+          "eco-friendly",
+          "sustainable"
+        ],
+        "externalLink": "https://kibebe.com/collections/baby"
+      }
+    ]
+  }
+}
+```
+
+## POST /api/marketplace
+
+Retrieve marketplace data with optional metadata and statistics.
+
+### Request Body
+
+<ParamField body="options" type="object">
+  Optional configuration for the response
+  
+  <ParamField body="includeMetadata" type="boolean">
+    Include export metadata in response
+  </ParamField>
+  
+  <ParamField body="includeStats" type="boolean">
+    Include statistics in response
+  </ParamField>
+</ParamField>
+
+### Response Format
+
+Same as GET endpoint, with optional additional fields:
+
+<ResponseField name="metadata" type="object">
+  Export metadata (only if `includeMetadata: true`)
+  
+  <ResponseField name="exportDate" type="string">
+    ISO 8601 timestamp of export
+  </ResponseField>
+  
+  <ResponseField name="collection" type="string">
+    Collection name
+  </ResponseField>
+</ResponseField>
+
+<ResponseField name="stats" type="object">
+  Statistics (only if `includeStats: true`)
+  
+  <ResponseField name="totalItems" type="number">
+    Total number of items
+  </ResponseField>
+  
+  <ResponseField name="collection" type="string">
+    Collection name
+  </ResponseField>
+</ResponseField>
+
+### Example Request
+
+```bash
+curl -X POST "https://services.dzaleka.com/api/marketplace" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "options": {
+      "includeMetadata": true,
+      "includeStats": true
+    }
+  }'
+```
+
+### Example Response
+
+```json
+{
+  "status": "success",
+  "count": 8,
+  "data": {
+    "marketplace": [
+      {
+        "id": "kibebe-baby-products",
+        "title": "Kibebe Handmade Baby Products",
+        "category": "arts-crafts",
+        "price": "USD 10 - 39",
+        "vendor": {
+          "name": "Kibebe"
+        }
+      }
+    ]
+  },
+  "metadata": {
+    "exportDate": "2025-03-09T12:00:00.000Z",
+    "collection": "marketplace"
+  },
+  "stats": {
+    "totalItems": 8,
+    "collection": "marketplace"
+  }
+}
+```
+
+## Implementation
+
+<Warning>
+The Marketplace API endpoint (`src/pages/api/marketplace.ts`) was not found in the source code. This may be a planned feature or implemented differently. The expected implementation would use the `createGetHandler` and `createPostHandler` utility functions from `src/utils/api-utils.ts:118`, following the same pattern as other collection endpoints.
+</Warning>
+
+To implement this endpoint, create `/src/pages/api/marketplace.ts`:
+
+```typescript
+import type { APIRoute } from 'astro';
+import { createGetHandler, createOptionsHandler, createPostHandler } from '../../utils/api-utils';
+
+export const GET: APIRoute = createGetHandler('marketplace');
+export const OPTIONS: APIRoute = createOptionsHandler();
+export const POST: APIRoute = createPostHandler('marketplace');
+```

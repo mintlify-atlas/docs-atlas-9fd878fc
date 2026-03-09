@@ -1,80 +1,276 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: Quick Start Guide
+description: Get started with Dzaleka Online Services in minutes
 ---
 
-## Get started in three steps
+# Quick Start Guide
 
-Get your documentation site running locally and make your first customization.
+Dzaleka Online Services is a web-based platform accessible to anyone - no login or account required. This guide will help you quickly navigate the platform and find what you need.
 
-### Step 1: Set up your local environment
+## Accessing the Platform
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+<Steps>
+  <Step title="Visit the Website">
+    Navigate to [https://services.dzaleka.com](https://services.dzaleka.com) in any web browser. The platform works on:
+    - Desktop computers
+    - Tablets
+    - Mobile phones
+    - Any device with internet access
+  </Step>
+  
+  <Step title="Explore the Homepage">
+    The homepage features:
+    - **Featured Services** - Healthcare, education, and community organizations
+    - **Upcoming Events** - Community gatherings and meetings
+    - **Latest Resources** - Documents, guides, and reports
+    - **News & Announcements** - Community updates
+  </Step>
+  
+  <Step title="Navigate the Menu">
+    Use the main navigation to access:
+    - Services Directory
+    - Events Calendar
+    - Job Board
+    - Marketplace
+    - E-Learning
+    - Photo Gallery
+    - Cultural Heritage
+  </Step>
+</Steps>
 
-### Step 2: Deploy your changes
+## Finding Services
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+<Steps>
+  <Step title="Browse All Services">
+    Click **Services** in the main menu to view 100+ organizations
+  </Step>
+  
+  <Step title="Filter by Category">
+    Use the category filters to find specific types of services:
+    - Education & Training
+    - Healthcare Services
+    - Legal Aid & Support
+    - Business & Employment
+    - Community Development
+    - Youth Programs
+    - Women's Empowerment
+    - Arts & Culture
+  </Step>
+  
+  <Step title="View Details">
+    Click on any service to see:
+    - Full description
+    - Contact information (email, phone, WhatsApp)
+    - Physical address and map location
+    - Business hours
+    - Social media links
+    - Services offered
+  </Step>
+</Steps>
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+## Exploring Events
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+Find community events and register for activities:
 
-### Step 3: Go live
-
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
-
-## Next steps
-
-Now that you have your docs running, explore these key features:
-
-<CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
-</CardGroup>
+```javascript
+// Events are automatically filtered by date
+const upcomingEvents = events.filter(event => {
+  const eventDate = new Date(event.data.date);
+  const now = new Date();
+  return eventDate >= now;
+});
+```
 
 <Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
+Events marked as "TBA" (To Be Announced) appear in the upcoming section until dates are confirmed.
 </Note>
+
+## Browsing Jobs
+
+<Steps>
+  <Step title="Visit the Job Board">
+    Click **Jobs** in the navigation menu
+  </Step>
+  
+  <Step title="Filter Opportunities">
+    Filter by:
+    - **Type**: Full-time, Part-time, Contract, Volunteer, Internship
+    - **Category**: Education, Healthcare, Technology, Community, Business, Arts
+    - **Sort**: Recent postings or by deadline
+  </Step>
+  
+  <Step title="Apply">
+    Each job listing includes:
+    - Organization details
+    - Job requirements
+    - Required skills
+    - Application deadline
+    - Contact information for applications
+  </Step>
+</Steps>
+
+## Using Search
+
+The platform includes a powerful search feature that searches across all content:
+
+```javascript
+// Search API endpoint
+GET https://services.dzaleka.com/api/search?q=healthcare&collections=services,events
+```
+
+<Steps>
+  <Step title="Access Search">
+    Click the search icon in the navigation bar
+  </Step>
+  
+  <Step title="Enter Query">
+    Type your search term (minimum 2 characters)
+  </Step>
+  
+  <Step title="Review Results">
+    Results are grouped by content type:
+    - Services
+    - Events
+    - Jobs
+    - Resources
+    - News
+    - Photos
+  </Step>
+</Steps>
+
+## Accessing Resources
+
+Download educational materials, reports, and guides:
+
+1. Navigate to **Resources**
+2. Filter by category or file type
+3. View document details including:
+   - File size and format
+   - Languages available
+   - Author and date
+4. Click **Download** or **View** to access the resource
+
+## Cultural Heritage
+
+Explore Dzaleka's rich cultural heritage:
+
+<CardGroup cols={2}>
+  <Card title="Photo Gallery" icon="images" href="/heritage/photo-gallery">
+    Visual stories from the community
+  </Card>
+  
+  <Card title="Artists" icon="palette" href="/heritage/artists">
+    Profiles of visual artists
+  </Card>
+  
+  <Card title="Dancers" icon="person-running" href="/heritage/dancers">
+    Dance groups and performers
+  </Card>
+  
+  <Card title="Poets" icon="feather" href="/heritage/poets">
+    Spoken word artists
+  </Card>
+</CardGroup>
+
+## Marketplace
+
+Buy and sell products or services within the community:
+
+- Browse by category (products or services)
+- Filter by price range
+- Contact vendors via WhatsApp or phone
+- View vendor profiles and ratings
+
+## Contributing Content
+
+Community members can contribute:
+
+<Accordion title="Submit a Service">
+  If you run an organization or know of one that should be listed:
+  1. Visit the Services page
+  2. Click "Submit Service"
+  3. Fill out the form with organization details
+  4. Submit for review
+</Accordion>
+
+<Accordion title="Share Your Story">
+  Submit inspirational stories or community voices:
+  1. Navigate to Community Voices
+  2. Click "Submit Story"
+  3. Write your narrative
+  4. Include photos (optional)
+  5. Submit for review
+</Accordion>
+
+<Accordion title="Report Issues">
+  Found incorrect information?
+  1. Click the "Report Issue" link on any page
+  2. Describe the problem
+  3. Include your contact info (optional)
+  4. Submit the report
+</Accordion>
+
+## API Access
+
+Developers can access platform data programmatically:
+
+```javascript
+// Example: Fetch all services
+const response = await fetch('https://services.dzaleka.com/api/services');
+const data = await response.json();
+
+console.log(`Found ${data.services.length} services`);
+```
+
+<CardGroup cols={2}>
+  <Card title="API Documentation" icon="code" href="/api/overview">
+    Complete API reference
+  </Card>
+  
+  <Card title="Rate Limits" icon="gauge" href="/api/rate-limits">
+    60 requests per minute per IP
+  </Card>
+</CardGroup>
+
+## Mobile Access
+
+The platform is fully responsive and mobile-optimized:
+
+- No app installation required
+- Works on any mobile browser
+- Touch-optimized interface
+- Offline access to cached content
+- Lightweight pages for slow connections
+
+## Getting Help
+
+<CardGroup cols={2}>
+  <Card title="Support" icon="life-ring" href="/community/support">
+    Get help and report issues
+  </Card>
+  
+  <Card title="Contributing" icon="users" href="/community/contributing">
+    Learn how to contribute
+  </Card>
+  
+  <Card title="Platform Overview" icon="map" href="/platform-overview">
+    Technical architecture details
+  </Card>
+  
+  <Card title="Content Guidelines" icon="book" href="/content/guidelines">
+    Content contribution guidelines
+  </Card>
+</CardGroup>
+
+## Next Steps
+
+Now that you're familiar with the basics:
+
+1. **Explore** - Browse services, events, and jobs
+2. **Connect** - Reach out to organizations that interest you
+3. **Contribute** - Share your stories or list your services
+4. **Engage** - Participate in community events and activities
+
+<Tip>
+Bookmark the site on your phone's home screen for quick access!
+</Tip>

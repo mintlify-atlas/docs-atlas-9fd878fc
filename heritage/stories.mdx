@@ -1,0 +1,518 @@
+---
+title: 'Stories'
+description: 'Document and share powerful photo stories and narratives from Dzaleka Refugee Camp'
+icon: 'book-open'
+---
+
+## Overview
+
+The stories collection presents in-depth photo essays and narratives that explore life, resilience, and culture in Dzaleka Refugee Camp. Unlike individual photos in the gallery, stories combine multiple images with detailed text to tell comprehensive, multi-layered narratives.
+
+## Cultural Significance
+
+Photo stories serve vital purposes:
+
+- **Deep Context**: Provides rich background and nuance beyond single images
+- **Humanization**: Transforms statistics into personal, relatable human experiences
+- **Education**: Teaches audiences about refugee life, challenges, and achievements
+- **Memory Preservation**: Documents important moments and initiatives for posterity
+- **Advocacy**: Compelling narratives drive awareness and support
+- **Community Pride**: Celebrates achievements and shares positive stories
+- **Historical Record**: Creates an archive of life in Dzaleka over time
+
+## Content Schema
+
+The stories collection uses this schema defined in `src/content.config.ts:272-296`:
+
+```typescript
+const storySchema = z.object({
+  title: z.string(),
+  description: z.string(),
+  author: z.object({
+    name: z.string(),
+    role: z.string().optional(),
+    bio: z.string().optional(),
+  }),
+  date: z.string(),
+  tags: z.array(z.string()).optional(),
+  featured: z.boolean().optional(),
+  coverImage: z.string(),
+  photos: z.array(z.object({
+    image: z.string(),
+    caption: z.string().optional(),
+    text: z.string().optional(),
+    photographer: z.string().optional(),
+    date: z.string().optional(),
+  })),
+  content: z.array(z.object({
+    image: z.string().optional(),
+    caption: z.string().optional(),
+    text: z.string().optional(),
+  })).optional(),
+});
+```
+
+## Example Story
+
+From `src/content/stories/living-hope.md`:
+
+```markdown
+---
+title: "Living Hope: A Nursery School's Journey in Dzaleka"
+description: "A story of resilience and community in the heart of Dzaleka Refugee Camp, where education becomes a beacon of hope for the youngest refugees."
+author:
+  name: "Helen Storey"
+  role: "Documentary Photographer"
+  bio: "Helen works across design, science and technology in service to humanity"
+date: "2024-03-15"
+tags: ["Education", "Community", "Resilience", "Children"]
+featured: true
+coverImage: "https://static.wixstatic.com/media/9dbc3c_c2ec6de7069c4ec38976716b1f8d9ff2~mv2.jpg"
+photos:
+  - image: "https://static.wixstatic.com/media/9dbc3c_c2ec6de7069c4ec38976716b1f8d9ff2~mv2.jpg"
+    caption: "The 'Living Hope' nursery school in Dzaleka Refugee Camp, Malawi. Photo by Helen Storey."
+    text: "In the heart of Dzaleka Refugee Camp, a small nursery school stands as a testament to resilience and hope."
+    photographer: "Helen Storey"
+    date: "2024-03-15"
+content:
+  - image: "https://static.wixstatic.com/media/9dbc3c_c2ec6de7069c4ec38976716b1f8d9ff2~mv2.jpg"
+    caption: "The 'Living Hope' nursery school in Dzaleka Refugee Camp, Malawi. Photo by Helen Storey."
+    text: "In the heart of Dzaleka Refugee Camp, a small nursery school stands as a testament to resilience and hope. The 'Living Hope' school, founded by community members, serves as a crucial educational foundation for the camp's youngest residents. Here, children from diverse backgrounds come together to learn, play, and build their futures."
+
+  - text: "The challenges faced by the school are immense. Climate change has made the environment increasingly harsh, with homes being washed away annually. Yet, the community continues to rebuild, demonstrating remarkable resilience in the face of adversity."
+
+  - text: "The school's teachers, many of whom are refugees themselves, bring unique perspectives to their work. They understand the trauma that many children have experienced and work tirelessly to create a safe, nurturing environment where healing can begin."
+
+  - text: "One of the biggest challenges is maintaining the momentum of community projects. As one teacher explains, 'We're not just building a school; we're building a community. The relationships we form here are crucial for the children's development and the camp's future.'"
+
+  - text: "The school's approach to education goes beyond traditional learning. It incorporates trauma-informed practices, recognizing that many children have experienced significant hardship. This holistic approach helps children not only learn but also heal and grow."
+
+  - text: "Despite the challenges, the school continues to be a beacon of hope in Dzaleka. It represents not just education, but the possibility of a better future for the camp's youngest residents. As one parent puts it, 'This school gives our children something to look forward to, something to hope for.'"
+---
+```
+
+## Creating Photo Stories
+
+### Story Guidelines
+
+<Steps>
+  <Step title="Identify a Compelling Subject">
+    Choose a person, place, initiative, or event with a rich story to tell. Look for narratives that reveal larger truths about refugee life.
+  </Step>
+  
+  <Step title="Conduct In-Depth Research">
+    Interview subjects, gather background information, understand context and history. Spend time observing and documenting.
+  </Step>
+  
+  <Step title="Capture Multiple Images">
+    Take varied photos that show different aspects of the story—people, places, activities, details, and wider context.
+  </Step>
+  
+  <Step title="Write Compelling Text">
+    Weave together narrative text that provides context, includes quotes, and guides readers through the story.
+  </Step>
+  
+  <Step title="Structure Thoughtfully">
+    Organize photos and text in a logical flow that builds understanding and emotional connection.
+  </Step>
+</Steps>
+
+### Creating a Story Entry
+
+```bash
+touch src/content/stories/story-slug.md
+```
+
+```markdown
+---
+title: "Compelling Story Title"
+description: "One-paragraph summary that captures the essence and draws readers in"
+author:
+  name: "Author/Photographer Name"
+  role: "Role/Title"
+  bio: "Brief bio of the storyteller"
+date: "2024-03-15"
+tags: ["Relevant", "Tags", "Here"]
+featured: false
+coverImage: "https://example.com/cover-image.jpg"
+photos:
+  - image: "https://example.com/photo1.jpg"
+    caption: "Photo caption with context"
+    text: "Text that goes with this photo"
+    photographer: "Photographer Name"
+    date: "2024-03-15"
+  - image: "https://example.com/photo2.jpg"
+    caption: "Second photo caption"
+    text: "More narrative text"
+    photographer: "Photographer Name"
+    date: "2024-03-15"
+content:
+  - image: "https://example.com/photo1.jpg"
+    caption: "Detailed caption"
+    text: "Opening text that sets the scene and introduces the subject"
+  
+  - text: "Text-only section providing background, context, or continuing the narrative without a specific image"
+  
+  - image: "https://example.com/photo2.jpg"
+    caption: "Another photo caption"
+    text: "Text that builds on the story, includes quotes, provides insight"
+  
+  - text: "Concluding thoughts, impact, call to reflection or action"
+---
+```
+
+## Field Descriptions
+
+### Required Fields
+
+<ParamField path="title" type="string" required>
+  Compelling title that captures the story's essence
+</ParamField>
+
+<ParamField path="description" type="string" required>
+  One-paragraph summary for previews and SEO (100-200 words)
+</ParamField>
+
+<ParamField path="author" type="object" required>
+  Object with `name` (required), `role` (optional), and `bio` (optional)
+</ParamField>
+
+<ParamField path="date" type="string" required>
+  Publication date in YYYY-MM-DD format
+</ParamField>
+
+<ParamField path="coverImage" type="string" required>
+  URL or path to the main cover image
+</ParamField>
+
+### Photo Array
+
+<ParamField path="photos" type="array" required>
+  Array of photo objects, each containing:
+  - `image` (string, required): URL or path to image
+  - `caption` (string, optional): Photo caption
+  - `text` (string, optional): Narrative text associated with this photo
+  - `photographer` (string, optional): Photographer's name
+  - `date` (string, optional): When photo was taken
+</ParamField>
+
+### Content Array
+
+<ParamField path="content" type="array">
+  Optional alternative structure. Array of content blocks, each containing:
+  - `image` (string, optional): URL or path to image
+  - `caption` (string, optional): Image caption
+  - `text` (string, optional): Narrative text
+  
+  This allows more flexible mixing of text and images
+</ParamField>
+
+### Optional Metadata
+
+<ParamField path="tags" type="array">
+  Array of relevant tags for categorization and discovery
+</ParamField>
+
+<ParamField path="featured" type="boolean" default="false">
+  Whether to feature prominently on story listings
+</ParamField>
+
+## Story Structure Patterns
+
+### Pattern 1: Photo-Driven Narrative
+
+Each photo has associated text:
+
+```yaml
+photos:
+  - image: "photo1.jpg"
+    caption: "Opening image"
+    text: "Introduction to the story"
+  - image: "photo2.jpg"
+    caption: "Development"
+    text: "Building the narrative"
+  - image: "photo3.jpg"
+    caption: "Climax or key moment"
+    text: "Heart of the story"
+  - image: "photo4.jpg"
+    caption: "Resolution"
+    text: "Conclusion and reflection"
+```
+
+### Pattern 2: Mixed Content
+
+Flexible mixing of images and text blocks:
+
+```yaml
+content:
+  - image: "opening.jpg"
+    caption: "Introduction"
+    text: "Set the scene"
+  
+  - text: "Extended text section without image, providing background or context"
+  
+  - image: "detail.jpg"
+    caption: "Close-up detail"
+    text: "Zoom in on specific aspect"
+  
+  - text: "More narrative without image"
+  
+  - image: "conclusion.jpg"
+    caption: "Final image"
+    text: "Wrap up and reflect"
+```
+
+## Writing Effective Story Text
+
+### Opening
+
+<Tip>
+  Hook readers immediately with a compelling opening that places them in the moment or introduces a fascinating subject.
+</Tip>
+
+```markdown
+text: "At dawn in Dzaleka, before the camp fully awakens, you can find Marie Kibwe in her makeshift studio—a corner of her family's dwelling transformed into a riot of color and creativity."
+```
+
+### Body Sections
+
+**Provide Context:**
+```markdown
+text: "Dzaleka Refugee Camp has hosted refugees for over 25 years, but educational resources remain scarce. It's in this environment that the Living Hope nursery school was born from community determination."
+```
+
+**Include Direct Quotes:**
+```markdown
+text: "'We're not just teaching ABCs,' explains Teacher Rose, a Congolese refugee who founded the school. 'We're creating a space where children can be children again, where trauma doesn't define their future.'"
+```
+
+**Show, Don't Just Tell:**
+```markdown
+text: "The classroom walls are adorned with hand-drawn alphabet charts, colorful but fading. Children sit on handmade benches, some too small, some too large, all repaired multiple times. Yet the energy is electric—tiny hands shoot up eagerly to answer every question."
+```
+
+### Conclusion
+
+<Tip>
+  End with reflection, impact, or a forward-looking statement that leaves readers thinking.
+</Tip>
+
+```markdown
+text: "As the sun sets over Dzaleka, the Living Hope school stands as more than a building—it's a promise. A promise that education persists even in the most challenging circumstances, that community can create what systems fail to provide, and that hope isn't just living—it's thriving."
+```
+
+## Story Tags
+
+Use descriptive tags to categorize stories:
+
+- **Themes**: `"Education"`, `"Healthcare"`, `"Arts"`, `"Business"`, `"Community"`, `"Youth"`
+- **Emotions**: `"Hope"`, `"Resilience"`, `"Joy"`, `"Struggle"`, `"Triumph"`
+- **Subjects**: `"Children"`, `"Women"`, `"Entrepreneurs"`, `"Artists"`, `"Teachers"`
+- **Events**: `"Tumaini Festival"`, `"Graduation"`, `"Opening"`, `"Celebration"`
+- **Issues**: `"Climate Change"`, `"Access to Education"`, `"Economic Opportunity"`
+
+## Photography Guidelines
+
+### Image Types to Include
+
+<CardGroup cols={2}>
+  <Card title="Portraits" icon="user">
+    Close-up photos of subjects showing personality and emotion
+  </Card>
+  
+  <Card title="Action Shots" icon="person-running">
+    People engaged in activities that illustrate the story
+  </Card>
+  
+  <Card title="Wide Shots" icon="panorama">
+    Establishing images showing context and environment
+  </Card>
+  
+  <Card title="Details" icon="magnifying-glass">
+    Close-ups of significant objects, hands at work, meaningful details
+  </Card>
+  
+  <Card title="Interactions" icon="users">
+    People relating to each other, showing community and relationships
+  </Card>
+  
+  <Card title="Environments" icon="house">
+    Spaces where the story takes place—homes, schools, workshops
+  </Card>
+</CardGroup>
+
+### Technical Quality
+
+- **Resolution**: High quality, minimum 1200px on longest side
+- **Lighting**: Well-exposed images with good lighting
+- **Focus**: Sharp focus on main subjects
+- **Composition**: Thoughtful framing that supports the narrative
+- **Consistency**: Cohesive visual style throughout the story
+
+## Ethical Storytelling
+
+<Warning>
+  Photo stories have the power to shape perceptions. Ensure your storytelling is ethical, accurate, and respectful.
+</Warning>
+
+### Core Principles
+
+<AccordionGroup>
+  <Accordion title="Informed Consent">
+    - Get clear permission from all subjects to photograph and publish
+    - Explain how the story will be used and where it will appear
+    - Allow subjects to review the story before publication
+    - Respect requests to withhold certain information or images
+    - Get parental consent for children
+  </Accordion>
+  
+  <Accordion title="Dignity and Respect">
+    - Avoid exploitative imagery that focuses on suffering
+    - Show subjects as full human beings with agency and complexity
+    - Don't sensationalize hardship or perpetuate stereotypes
+    - Balance challenges with strengths, resilience, and achievements
+    - Let subjects tell their stories in their own words when possible
+  </Accordion>
+  
+  <Accordion title="Accuracy and Context">
+    - Verify facts and check details
+    - Provide sufficient context to prevent misinterpretation
+    - Don't oversimplify complex situations
+    - Acknowledge limitations in your knowledge
+    - Correct errors promptly if discovered
+  </Accordion>
+  
+  <Accordion title="Do No Harm">
+    - Consider potential consequences of publication
+    - Protect vulnerable individuals, especially children
+    - Don't share information that could put subjects at risk
+    - Be aware of power dynamics in storytelling
+    - Prioritize subject welfare over storytelling goals
+  </Accordion>
+</AccordionGroup>
+
+## Featured Stories
+
+Set `featured: true` for exceptional stories that:
+
+- Provide deep insight into important aspects of life in Dzaleka
+- Include compelling photography and powerful narrative
+- Represent diverse experiences and perspectives
+- Would engage and educate a broad audience
+- Should be highlighted on the homepage
+
+```yaml
+featured: true
+```
+
+## API Access
+
+Access stories programmatically:
+
+```typescript
+import { getCollection } from 'astro:content';
+
+// Get all stories
+const stories = await getCollection('stories');
+
+// Get featured stories
+const featured = stories.filter(story => story.data.featured);
+
+// Get stories by tag
+const educationStories = stories.filter(story => 
+  story.data.tags?.includes('Education')
+);
+
+// Sort by date (newest first)
+const recentStories = stories.sort((a, b) => 
+  new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
+);
+```
+
+## Complete Example
+
+```bash
+touch src/content/stories/young-entrepreneur.md
+```
+
+```markdown
+---
+title: "From Refugee to Restaurant Owner: Mama Grace's Journey"
+description: "In a camp where starting a business faces countless obstacles, Mama Grace built a thriving restaurant that feeds both bodies and community spirit. Her story is one of resilience, innovation, and the power of good food to bring people together."
+author:
+  name: "James Malawi"
+  role: "Community Journalist"
+  bio: "James documents stories of entrepreneurship and innovation in Dzaleka"
+date: "2024-03-15"
+tags: ["Business", "Women", "Food", "Entrepreneurship", "Community"]
+featured: true
+coverImage: "/images/stories/mama-grace-cover.jpg"
+photos:
+  - image: "/images/stories/mama-grace-portrait.jpg"
+    caption: "Mama Grace in her restaurant kitchen, Dzaleka Refugee Camp"
+    text: "Every morning at 5 AM, Mama Grace arrives at her small restaurant in Zone 3. By 6 AM, the scent of fresh mandazi and brewing chai draws early risers from across the neighborhood."
+    photographer: "James Malawi"
+    date: "2024-03-10"
+  
+  - image: "/images/stories/restaurant-interior.jpg"
+    caption: "Inside Mama Grace's restaurant, where community gathers"
+    text: "The restaurant started four years ago with just three plastic chairs and a charcoal stove. 'I borrowed 5,000 kwacha from a friend,' Grace explains. 'I bought flour, sugar, cooking oil. That's all I could afford.' Today, the restaurant seats 20, employs three people, and serves over 100 customers daily."
+    photographer: "James Malawi"
+    date: "2024-03-10"
+  
+  - image: "/images/stories/mama-grace-cooking.jpg"
+    caption: "Preparing traditional Congolese dishes"
+    text: "Grace specializes in Congolese cuisine—fufu, pondu, and her famous grilled tilapia. 'Food is culture,' she says, stirring a pot of cassava leaves. 'When people eat my food, they taste home. For refugees, that's powerful.' But she also adapts, incorporating Malawian dishes to appeal to broader tastes and build bridges between communities."
+    photographer: "James Malawi"
+    date: "2024-03-10"
+  
+  - image: "/images/stories/customers-dining.jpg"
+    caption: "Customers enjoying lunch at the restaurant"
+    text: "The obstacles were immense. Refugees face restrictions on business licenses, limited access to capital, and can't legally work outside the camp. But Grace found creative solutions: registering through a Malawian friend, joining a savings group, sourcing ingredients through camp markets. 'Where there's a will, there's a way,' she laughs. 'We refugees, we are experts in finding the way.'"
+    photographer: "James Malawi"
+    date: "2024-03-10"
+  
+  - image: "/images/stories/staff-working.jpg"
+    caption: "Restaurant staff during busy lunch service"
+    text: "Beyond business, the restaurant creates community. It's where people celebrate birthdays, where the lonely find conversation, where news and information circulate. Grace employs two young refugees, teaching them cooking and business skills. 'I remember when I had nothing,' she reflects. 'Now I can help others start their journey.'"
+    photographer: "James Malawi"
+    date: "2024-03-10"
+content:
+  - text: "Grace dreams of expansion—perhaps a second location, maybe catering services for events. But more than that, she dreams of inspiring other refugees, especially women, to start businesses. 'We're not just refugees,' she insists. 'We're entrepreneurs, we're workers, we're contributors. Give us the chance, and we'll build something amazing.' In Mama Grace's restaurant, that amazing thing is already happening—one delicious meal at a time."
+---
+```
+
+## Best Practices
+
+<CardGroup cols={2}>
+  <Card title="Show Don't Tell" icon="eye">
+    Use vivid details and scenes rather than abstract statements. Let readers see and feel the story.
+  </Card>
+  
+  <Card title="Multiple Perspectives" icon="users">
+    Include diverse voices and viewpoints to create a fuller picture.
+  </Card>
+  
+  <Card title="Balance Challenges and Strengths" icon="scale-balanced">
+    Acknowledge difficulties without making them the whole story. Show resilience and agency.
+  </Card>
+  
+  <Card title="Specific Details" icon="magnifying-glass">
+    Concrete, specific details are more powerful than generalities.
+  </Card>
+  
+  <Card title="Let Subjects Speak" icon="quote-left">
+    Use direct quotes extensively to preserve authentic voices.
+  </Card>
+  
+  <Card title="Provide Context" icon="book">
+    Help readers understand the broader situation without overwhelming the narrative.
+  </Card>
+</CardGroup>
+
+## Related Resources
+
+- [Photo Gallery](/heritage/photo-gallery) - Individual photos from the community
+- [Artists](/heritage/artists) - Profiles of visual artists
+- [Dancers](/heritage/dancers) - Profiles of dancers and performance groups
+- [Poets](/heritage/poets) - Profiles of poets and their work

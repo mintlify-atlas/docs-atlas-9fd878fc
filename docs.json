@@ -1,122 +1,125 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mint Starter Kit",
+  "name": "Dzaleka Online Services",
+  "theme": "almond",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#d93783",
+    "light": "#8c9494",
+    "dark": "#040404"
   },
-  "favicon": "/favicon.svg",
+  "favicon": "https://media.brand.dev/2d490fbd-7279-4a7b-b746-c45a86e33689.png",
+  "logo": {
+    "light": "https://media.brand.dev/42878a66-6f6b-46cc-9bc9-d61c99d5589d.png",
+    "dark": "https://media.brand.dev/1904b902-c6b5-4d42-a3f4-b6106dc594c7.webp"
+  },
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/Dzaleka-Connect/dos"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/Dzaleka-Connect/dos"
+    }
+  },
   "navigation": {
     "tabs": [
       {
-        "tab": "Guides",
+        "tab": "Platform",
         "groups": [
           {
-            "group": "Getting started",
+            "group": "Get Started",
+            "pages": ["introduction", "quickstart", "platform-overview"]
+          },
+          {
+            "group": "Core Features",
             "pages": [
-              "index",
-              "quickstart",
-              "development"
+              "features/services",
+              "features/events",
+              "features/jobs",
+              "features/marketplace",
+              "features/e-learning",
+              "features/community-voices"
             ]
           },
           {
-            "group": "Customization",
+            "group": "Cultural Heritage",
             "pages": [
-              "essentials/settings",
-              "essentials/navigation"
+              "heritage/photo-gallery",
+              "heritage/artists",
+              "heritage/dancers",
+              "heritage/poets",
+              "heritage/stories"
             ]
           },
           {
-            "group": "Writing content",
+            "group": "Content Management",
             "pages": [
-              "essentials/markdown",
-              "essentials/code",
-              "essentials/images",
-              "essentials/reusable-snippets"
-            ]
-          },
-          {
-            "group": "AI tools",
-            "pages": [
-              "ai-tools/cursor",
-              "ai-tools/claude-code",
-              "ai-tools/windsurf"
+              "content/collections",
+              "content/schemas",
+              "content/guidelines"
             ]
           }
         ]
       },
       {
-        "tab": "API reference",
+        "tab": "API Reference",
         "groups": [
           {
-            "group": "API documentation",
+            "group": "Getting Started",
+            "pages": ["api/overview", "api/authentication", "api/rate-limits"]
+          },
+          {
+            "group": "Endpoints",
             "pages": [
-              "api-reference/introduction"
+              "api/services",
+              "api/events",
+              "api/jobs",
+              "api/news",
+              "api/resources",
+              "api/search",
+              "api/photos",
+              "api/marketplace"
             ]
           },
           {
-            "group": "Endpoint examples",
+            "group": "Data Models",
             "pages": [
-              "api-reference/endpoint/get",
-              "api-reference/endpoint/create",
-              "api-reference/endpoint/delete",
-              "api-reference/endpoint/webhook"
+              "api/models/service",
+              "api/models/event",
+              "api/models/job",
+              "api/models/resource"
             ]
           }
         ]
-      }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
-  "navbar": {
-    "links": [
+      },
       {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
+        "tab": "Deployment",
+        "groups": [
+          {
+            "group": "Setup",
+            "pages": ["deployment/getting-started", "deployment/environment-variables", "deployment/configuration"]
+          },
+          {
+            "group": "Hosting",
+            "pages": ["deployment/netlify", "deployment/custom-domain"]
+          }
+        ]
+      },
+      {
+        "tab": "Community",
+        "groups": [
+          {
+            "group": "Contributing",
+            "pages": ["community/contributing", "community/code-of-conduct"]
+          },
+          {
+            "group": "Resources",
+            "pages": ["community/support", "community/roadmap", "community/changelog"]
+          }
+        ]
       }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
-    }
-  },
-  "contextual": {
-    "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
-  },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
+    ]
   }
 }

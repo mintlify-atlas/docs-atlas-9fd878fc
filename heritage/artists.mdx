@@ -1,0 +1,488 @@
+---
+title: 'Artists'
+description: 'Document and showcase the visual artists creating powerful works in Dzaleka Refugee Camp'
+icon: 'palette'
+---
+
+## Overview
+
+Dzaleka Refugee Camp is home to a thriving community of visual artists who use their creativity to process experiences, preserve culture, and contribute to the global art world. The artists collection documents these talented individuals and their artistic journeys.
+
+## Cultural Significance
+
+Visual arts in Dzaleka serve as:
+
+- **Therapeutic Expression**: Art helps process trauma and express complex emotions
+- **Cultural Preservation**: Artists maintain connections to their heritage through traditional techniques and motifs
+- **Economic Opportunity**: Artwork provides income and economic independence
+- **Community Identity**: Public art beautifies the camp and creates shared cultural landmarks
+- **Education**: Art teaches skills, history, and cultural values to younger generations
+- **Global Connection**: Art exhibitions connect Dzaleka artists with international audiences
+
+## The Dzaleka Art Project
+
+Many artists in Dzaleka participate in the [Dzaleka Art Project](https://www.dzalekaartproject.com/visualarts.html), a community initiative that:
+
+- Provides materials and workspace for artists
+- Organizes exhibitions and sales opportunities
+- Documents and promotes artists' work
+- Facilitates connections with galleries and collectors
+- Supports skill development and artistic growth
+
+## Content Schema
+
+The artists collection uses this schema defined in `src/content.config.ts:505-525`:
+
+```typescript
+const artistSchema = z.object({
+  title: z.string(),
+  artistName: z.string(),
+  slug: z.string().optional(),
+  featured: z.boolean().optional(),
+  spotlight: z.boolean().optional(),
+  medium: z.string().optional(),
+  location: z.string().optional(),
+  nationality: z.string().optional(),
+  bio: z.string().optional(),
+  artisticJourney: z.string().optional(),
+  specialties: z.array(z.string()).optional(),
+  achievements: z.array(z.string()).optional(),
+  notableWorks: z.array(z.string()).optional(),
+  contactInfo: z.string().optional(),
+  biographyAuthor: z.string().optional(),
+  image: z.string().optional(),
+  description: z.string().optional(),
+  tags: z.array(z.string()).optional(),
+  date: z.coerce.date().optional(),
+});
+```
+
+## Example Artist Profile
+
+Here's a real example from `src/content/artists/aksanti-murhebwa.md`:
+
+```markdown
+---
+title: "Aksanti Murhebwa - Visual Artist"
+artistName: "Aksanti Murhebwa"
+slug: "aksanti-murhebwa"
+featured: false
+spotlight: false
+medium: "Visual Arts"
+location: "Dzaleka Refugee Camp"
+nationality: "Democratic Republic of Congo"
+bio: "Aksanti Murhebwa is a visual artist participating in the Dzaleka Art Project, contributing to the vibrant visual arts community in Dzaleka Refugee Camp."
+artisticJourney: "As a member of the Dzaleka Art Project, Aksanti Murhebwa is part of a community of visual artists working to express their experiences and cultural heritage through artistic creation."
+specialties: ["Visual Arts", "Painting", "Drawing"]
+achievements: [
+  "Member of Dzaleka Art Project",
+  "Contributor to visual arts community in Dzaleka"
+]
+notableWorks: [
+  "Works featured in Dzaleka Art Project"
+]
+contactInfo: "Contact through Dzaleka Art Project"
+biographyAuthor: "Lisa Gilman"
+image: "/images/artists/aksanti-murhebwa.jpg"
+description: "Visual artist participating in the Dzaleka Art Project"
+tags: ["visual-arts", "dzaleka-art-project", "congolese", "painting", "drawing"]
+date: 2024-01-15
+---
+
+# Aksanti Murhebwa
+
+## About the Artist
+
+Aksanti Murhebwa is a visual artist who is part of the Dzaleka Art Project, a community initiative that brings together talented visual artists from Dzaleka Refugee Camp.
+
+## Dzaleka Art Project
+
+Aksanti Murhebwa is one of the visual artists participating in the Dzaleka Art Project, which supports and promotes artistic expression within the refugee camp community.
+
+## Artistic Community
+
+As a member of this vibrant artistic community, Aksanti Murhebwa contributes to the rich cultural landscape of Dzaleka through visual arts and creative expression.
+
+---
+
+*This profile is based on information from the [Dzaleka Art Project website](https://www.dzalekaartproject.com/visualarts.html). For more detailed information about the artist's work, please contact the Dzaleka Art Project directly.*
+```
+
+## Creating Artist Profiles
+
+### Profile Guidelines
+
+<Steps>
+  <Step title="Conduct an Interview">
+    Speak with the artist about their journey, inspirations, techniques, and goals. Let them tell their story in their own words.
+  </Step>
+  
+  <Step title="Document Their Work">
+    Photograph their artwork with permission. Include both finished pieces and, if possible, the creative process.
+  </Step>
+  
+  <Step title="Gather Details">
+    Collect biographical information, artistic background, specialties, achievements, and contact preferences.
+  </Step>
+  
+  <Step title="Credit Sources">
+    Always credit the biography author or interviewer who collected the information.
+  </Step>
+</Steps>
+
+### Creating an Artist Entry
+
+1. **Create the markdown file** in `src/content/artists/`:
+
+```bash
+touch src/content/artists/artist-name.md
+```
+
+2. **Add comprehensive frontmatter**:
+
+```markdown
+---
+title: "Full Name - Visual Artist"
+artistName: "Full Name"
+slug: "artist-name"
+featured: false
+spotlight: false
+medium: "Primary Medium (Painting, Sculpture, Drawing, etc.)"
+location: "Dzaleka Refugee Camp"
+nationality: "Country of Origin"
+bio: "Brief biographical statement in the artist's voice"
+artisticJourney: "Longer narrative about how they became an artist and their artistic development"
+specialties: ["Specialty 1", "Specialty 2", "Specialty 3"]
+achievements: [
+  "Notable achievement 1",
+  "Notable achievement 2"
+]
+notableWorks: [
+  "Title of significant work 1",
+  "Title of significant work 2"
+]
+contactInfo: "How to contact or commission the artist"
+biographyAuthor: "Name of person who collected/wrote the biography"
+image: "/images/artists/artist-name.jpg"
+description: "One-line description for search/preview"
+tags: ["relevant", "tags", "here"]
+date: 2024-03-15
+---
+```
+
+3. **Write the profile content**:
+
+```markdown
+# Artist Name
+
+## About the Artist
+
+[Personal background, how they came to Dzaleka, what art means to them]
+
+## Artistic Journey
+
+[How they started creating art, training, influences, evolution of their style]
+
+## Style and Technique
+
+[Description of their artistic approach, preferred mediums, distinctive characteristics]
+
+## Notable Works
+
+[Discussion of significant pieces, themes they explore, recognition received]
+
+## Impact and Vision
+
+[How their art impacts the community, their goals and aspirations]
+```
+
+## Field Descriptions
+
+### Required Fields
+
+<ParamField path="title" type="string" required>
+  Full title including artist name and role (e.g., "John Doe - Visual Artist")
+</ParamField>
+
+<ParamField path="artistName" type="string" required>
+  The artist's full name
+</ParamField>
+
+### Optional but Recommended
+
+<ParamField path="slug" type="string">
+  URL-friendly identifier (auto-generated from filename if not provided)
+</ParamField>
+
+<ParamField path="medium" type="string">
+  Primary artistic medium: "Painting", "Sculpture", "Drawing", "Mixed Media", etc.
+</ParamField>
+
+<ParamField path="nationality" type="string">
+  Country of origin
+</ParamField>
+
+<ParamField path="bio" type="string">
+  Brief biographical statement (2-3 sentences)
+</ParamField>
+
+<ParamField path="artisticJourney" type="string">
+  Longer narrative about their path to becoming an artist
+</ParamField>
+
+<ParamField path="specialties" type="array">
+  Array of artistic specialties (e.g., ["Portrait Painting", "Abstract Art", "Murals"])
+</ParamField>
+
+<ParamField path="achievements" type="array">
+  Notable achievements, exhibitions, awards, or recognition
+</ParamField>
+
+<ParamField path="notableWorks" type="array">
+  Titles or descriptions of significant artworks
+</ParamField>
+
+<ParamField path="contactInfo" type="string">
+  How to reach the artist for commissions or inquiries
+</ParamField>
+
+<ParamField path="biographyAuthor" type="string">
+  Name of the person who interviewed and wrote the biography
+</ParamField>
+
+<ParamField path="image" type="string">
+  Path to artist's photo or representative artwork
+</ParamField>
+
+<ParamField path="featured" type="boolean" default="false">
+  Whether to feature prominently in listings
+</ParamField>
+
+<ParamField path="spotlight" type="boolean" default="false">
+  Whether to include in special spotlight features
+</ParamField>
+
+## Artist Image Guidelines
+
+### Profile Photos
+
+- **Subject**: Can be a portrait of the artist or their representative artwork
+- **Quality**: High resolution, well-lit, professional appearance
+- **Format**: JPG or PNG
+- **Size**: Minimum 800x800px, optimized for web
+
+### Artwork Documentation
+
+<Tip>
+  Consider creating separate entries in the `artworks` collection for individual pieces, then reference them in the artist profile.
+</Tip>
+
+```yaml
+notableWorks:
+  - "Resilience" (2023) - Mixed media on canvas
+  - "Home" (2024) - Oil painting featured at Tumaini Festival
+```
+
+## Artist Tags
+
+Use descriptive tags for discoverability:
+
+- **Medium**: `"painting"`, `"sculpture"`, `"drawing"`, `"mixed-media"`, `"digital-art"`
+- **Style**: `"abstract"`, `"realism"`, `"contemporary"`, `"traditional"`
+- **Themes**: `"portrait"`, `"landscape"`, `"cultural-heritage"`, `"social-commentary"`
+- **Projects**: `"dzaleka-art-project"`, `"public-murals"`, `"gallery-exhibitions"`
+- **Origin**: `"congolese"`, `"rwandan"`, `"burundian"`, etc.
+
+## Featured vs. Spotlight Artists
+
+<CardGroup cols={2}>
+  <Card title="Featured Artists" icon="star">
+    Set `featured: true` for artists who:
+    - Have extensive portfolios
+    - Are particularly active in the community
+    - Have received significant recognition
+    - Represent diverse artistic styles
+  </Card>
+  
+  <Card title="Spotlight Artists" icon="sparkles">
+    Set `spotlight: true` for artists being highlighted in special features or campaigns:
+    - Artist of the month
+    - Special exhibitions
+    - International collaborations
+    - Teaching programs
+  </Card>
+</CardGroup>
+
+## API Access
+
+The artists collection is accessible programmatically:
+
+```typescript
+import { getCollection } from 'astro:content';
+
+// Get all artists
+const artists = await getCollection('artists');
+
+// Get featured artists only
+const featured = artists.filter(artist => artist.data.featured);
+
+// Get artists by nationality
+const congolese = artists.filter(
+  artist => artist.data.nationality === 'Democratic Republic of Congo'
+);
+```
+
+## Interview Best Practices
+
+<AccordionGroup>
+  <Accordion title="Prepare Thoughtful Questions">
+    - What inspired you to start creating art?
+    - How has your artistic style evolved over time?
+    - What themes do you explore in your work?
+    - How does your cultural background influence your art?
+    - What do you hope viewers feel when they see your work?
+    - What are your artistic goals for the future?
+  </Accordion>
+  
+  <Accordion title="Create Comfortable Environment">
+    - Meet in their workspace if possible
+    - Allow them to show you their work during the interview
+    - Give them time to think and respond thoughtfully
+    - Use a translator if needed
+    - Record (with permission) to capture exact quotes
+  </Accordion>
+  
+  <Accordion title="Respect Their Story">
+    - Let them decide what to share about their background
+    - Don't focus only on hardship—highlight their talents and achievements
+    - Allow them to review and approve the profile before publication
+    - Honor their preferences about contact information and visibility
+  </Accordion>
+</AccordionGroup>
+
+## Supporting Artists
+
+Include practical information to help support artists:
+
+```markdown
+## How to Support
+
+- **Commission Work**: Contact through [contact method]
+- **Purchase Art**: Available pieces can be viewed at [location/website]
+- **Art Supplies**: Artists welcome donations of quality materials
+- **Studio Space**: Support the Dzaleka Art Project infrastructure
+- **Share Their Work**: Help expand their audience through social media
+```
+
+## Related Collections
+
+The artists collection integrates with:
+
+- **Artworks** (`src/content/artworks/`) - Individual artwork documentation
+- **Photos** (`src/content/photos/`) - Photo essays featuring artists at work
+- **Events** (`src/content/events/`) - Exhibitions and art festivals
+
+## Complete Example
+
+```bash
+# Create artist profile
+touch src/content/artists/marie-kibwe.md
+```
+
+```markdown
+---
+title: "Marie Kibwe - Contemporary Painter"
+artistName: "Marie Kibwe"
+slug: "marie-kibwe"
+featured: true
+spotlight: false
+medium: "Painting"
+location: "Dzaleka Refugee Camp"
+nationality: "Democratic Republic of Congo"
+bio: "Marie Kibwe is a contemporary painter whose vibrant works explore themes of displacement, identity, and hope through bold colors and abstract forms."
+artisticJourney: "Marie began painting as a teenager in Goma, studying under local artists. After arriving in Dzaleka in 2018, she joined the Dzaleka Art Project and has since exhibited her work in galleries across Malawi and internationally."
+specialties: ["Abstract Painting", "Acrylic on Canvas", "Color Theory", "Large-Scale Works"]
+achievements: [
+  "Solo exhibition at Lilongwe Art Gallery (2023)",
+  "Featured in 'Voices of Dzaleka' traveling exhibition",
+  "Winner of Tumaini Festival Art Competition (2022)",
+  "Teaches painting workshops for youth"
+]
+notableWorks: [
+  "Journey Home (2023) - 6ft x 4ft acrylic on canvas",
+  "Fragments of Memory (2022) - Mixed media series",
+  "Tomorrow's Colors (2024) - Public mural in Zone 2"
+]
+contactInfo: "Contact through Dzaleka Art Project or email: mkibwe.art@gmail.com"
+biographyAuthor: "James Malawi"
+image: "/images/artists/marie-kibwe.jpg"
+description: "Contemporary painter exploring displacement and hope through abstract forms"
+tags: ["painting", "abstract", "congolese", "dzaleka-art-project", "contemporary"]
+date: 2024-03-15
+---
+
+# Marie Kibwe
+
+## About the Artist
+
+Marie Kibwe was born in Goma, Democratic Republic of Congo, where she first discovered her passion for painting. Growing up surrounded by the vibrant art scene of Goma, she learned from local painters and developed her distinctive style that blends traditional Congolese color palettes with contemporary abstract techniques.
+
+"Art was my language when I had no words," Marie explains. "When everything else was taken from us, I still had my ability to create, to express, to hope."
+
+## Artistic Journey
+
+Marie's formal artistic education began at age 15 when she apprenticed with established artists in Goma. She was particularly drawn to abstract expressionism and the work of African contemporary artists. When she arrived in Dzaleka in 2018, she initially struggled to continue her practice without access to materials and studio space.
+
+The turning point came when she joined the Dzaleka Art Project in 2019. With access to supplies and a supportive community of fellow artists, Marie's work flourished. Her paintings began to process her experiences of displacement while celebrating the resilience and beauty she found in her new community.
+
+## Style and Technique
+
+Marie works primarily in acrylics on canvas, creating bold, large-scale abstracts characterized by:
+
+- **Vibrant Color**: Rich reds, yellows, and blues that reference both Congolese textiles and emotional states
+- **Layered Textures**: Built-up surfaces that reveal history beneath the surface
+- **Gestural Marks**: Energetic brushwork that conveys movement and emotion
+- **Symbolic Elements**: Recurring motifs of paths, doors, and horizons representing journey and possibility
+
+"I want people to feel the energy in the paint," she says. "Each layer is a day, a memory, a hope. You can see where I've been and where I'm going."
+
+## Notable Works
+
+### Journey Home (2023)
+
+Marie's largest work to date, this 6x4 foot canvas was the centerpiece of her solo exhibition in Lilongwe. The painting features a abstract path winding through fragmented spaces in vibrant oranges and purples. "It's about knowing that home isn't just a place—it's something you carry with you and create wherever you are."
+
+### Tomorrow's Colors (2024)
+
+A public mural in Zone 2 of Dzaleka, created with assistance from youth participants in her workshop. The collaborative piece brings color and joy to the community while teaching the next generation of artists.
+
+## Impact and Teaching
+
+Beyond her own practice, Marie is passionate about sharing art with others. She runs weekly painting workshops for young people in Dzaleka, believing that creative expression is essential for processing trauma and building resilience.
+
+"When I teach these kids to paint, I'm not just teaching technique," she reflects. "I'm teaching them that their stories matter, that they have the power to create beauty even in difficult circumstances."
+
+## Recognition and Exhibitions
+
+- **2024**: Group exhibition, National Museum of Malawi
+- **2023**: Solo exhibition, Lilongwe Art Gallery
+- **2023**: 'Voices of Dzaleka' traveling exhibition (Malawi, South Africa)
+- **2022**: Tumaini Festival Art Competition - First Place
+- **2021**: Featured artist, Dzaleka Art Project annual showcase
+
+## Future Vision
+
+Marie dreams of one day opening her own art school and gallery. "I want to create a space where refugee artists can learn, create, exhibit, and sell their work. Where we're not just surviving but thriving as artists."
+
+## How to Support
+
+- **View Work**: Visit the Dzaleka Art Project gallery
+- **Commission Paintings**: Contact marie via email or through the Art Project
+- **Purchase Art**: Selected works available for purchase
+- **Attend Workshops**: Youth workshops held every Saturday
+- **Donate Supplies**: Acrylic paints, canvases, and brushes always needed
+
+---
+
+*Biography by James Malawi, based on interviews conducted February 2024. Artist profile approved by Marie Kibwe.*
+```
