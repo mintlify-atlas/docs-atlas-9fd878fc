@@ -80,7 +80,10 @@
               "api/resources",
               "api/search",
               "api/photos",
-              "api/marketplace"
+              "api/profiles",
+              "api/talents",
+              "api/weather",
+              "api/population"
             ]
           },
           {
